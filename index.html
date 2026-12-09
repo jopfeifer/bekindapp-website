@@ -320,6 +320,19 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .rocket.go img{animation:none}
 .end h2{font-size:clamp(34px,5vw,64px)}
 .end p{margin-top:14px;font-size:19px;color:var(--soft)}
+.wl{margin-top:30px;max-width:560px}
+.wl-h{font-size:clamp(20px,2vw,24px);font-weight:850;margin-bottom:12px}
+.wl-row{display:flex;gap:10px;flex-wrap:wrap}
+.wl-row input{flex:1 1 220px;min-height:52px;padding:12px 18px;font:inherit;font-size:17px;border:2px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink)}
+.wl-row input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wl-row .btn{min-height:52px}
+.wl-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.wl-ok{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:15px;color:var(--soft);line-height:1.45;cursor:pointer}
+.wl-ok input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:#4147d5}
+.wl-ok a{color:var(--ink)}
+.end .wl-msg{margin-top:10px;font-weight:800;font-size:16px;color:var(--ink);min-height:1.4em}
+.end .wl-fine{margin-top:2px;font-size:14px}
+@media (max-width:600px){.wl{text-align:left}}
 .stores{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px;padding:0;list-style:none}
 .store{display:flex;flex-direction:column;justify-content:center;min-height:56px;padding:8px 20px;border-radius:16px;background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:0 5px 0 var(--line);line-height:1.15}
 .store small{font-size:13px;color:var(--soft)}
@@ -338,6 +351,19 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
           <li class="store"><small>Bald für iOS im</small><b>App Store</b></li>
           <li class="store"><small>Bald für Android bei</small><b>Google Play</b></li>
         </ul>
+        <form class="wl" id="wl" action="BREVO_FORM_URL" method="post" novalidate>
+          <h3 class="wl-h">Sag mir Bescheid, wenn’s losgeht</h3>
+          <div class="wl-row">
+            <label class="sr" for="wl-mail">E-Mail-Adresse</label>
+            <input id="wl-mail" name="EMAIL" type="email" autocomplete="email" inputmode="email" placeholder="deine@email.de" required aria-describedby="wl-msg">
+            <button class="btn y" type="submit">Eintragen</button>
+          </div>
+          <div class="wl-hp" aria-hidden="true"><label for="wl-web">Website</label><input id="wl-web" name="email_address_check" type="text" tabindex="-1" autocomplete="off"></div>
+          <input type="hidden" name="locale" value="de">
+          <label class="wl-ok"><input type="checkbox" name="OPT_IN" value="1" required> <span>Ich möchte per E-Mail erfahren, wenn Be Kind verfügbar ist. Die Einwilligung kann ich jederzeit widerrufen. Details in der <a href="datenschutz.html">Datenschutzerklärung</a>.</span></label>
+          <p class="wl-msg" id="wl-msg" role="status" aria-live="polite"></p>
+          <p class="wl-fine">Du bekommst gleich eine Mail mit Bestätigungslink. Erst danach bist du eingetragen.</p>
+        </form>
       </div>
     </div>
   </div>
@@ -517,6 +543,26 @@ footer a{color:var(--ink);text-underline-offset:3px}
   const psst = document.querySelector('.psst figcaption');
   psst.addEventListener('click', () => { if (reduce) return; psst.classList.remove('wig'); void psst.offsetWidth; psst.classList.add('wig'); });
   psst.addEventListener('animationend', () => psst.classList.remove('wig'));
+
+  // Warteliste (Brevo, Double-Opt-in)
+  const wl = document.getElementById('wl');
+  const wlMsg = document.getElementById('wl-msg');
+  const wlStart = Date.now();
+  wl.addEventListener('submit', async e => {
+    e.preventDefault();
+    const mail = wl.querySelector('#wl-mail'), ok = wl.querySelector('[name=OPT_IN]');
+    if (wl.querySelector('#wl-web').value || Date.now() - wlStart < 2500) { wlMsg.textContent = 'Danke! Schau gleich in dein Postfach.'; return; }
+    if (!mail.checkValidity()) { wlMsg.textContent = 'Bitte gib eine gültige E-Mail-Adresse ein.'; mail.focus(); return; }
+    if (!ok.checked) { wlMsg.textContent = 'Bitte bestätige noch die Einwilligung.'; ok.focus(); return; }
+    const btn = wl.querySelector('button'); btn.disabled = true; wlMsg.textContent = 'Einen Moment …';
+    try {
+      const body = new FormData(wl); body.append('isAjax', '1');
+      await fetch(wl.action, { method: 'POST', body, mode: 'no-cors' });
+      wl.reset(); wlMsg.textContent = 'Fast geschafft! Bitte bestätige den Link in der Mail, die wir dir gerade geschickt haben.';
+    } catch (err) {
+      wlMsg.textContent = 'Das hat leider nicht geklappt. Bitte versuch es später noch einmal.';
+    } finally { btn.disabled = false; }
+  });
 
   // Sticker antippen: kleiner Wackler
   document.querySelectorAll('.stk').forEach(s => s.addEventListener('click', () => {
