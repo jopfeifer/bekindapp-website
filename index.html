@@ -28,6 +28,7 @@
 html{scroll-behavior:smooth;scroll-padding-top:80px;overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 "SN Pro",ui-rounded,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-weight:850;line-height:1.02;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1:has(.mark),h2:has(.mark){line-height:1.16}
 p{margin:0;max-width:62ch}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
@@ -80,7 +81,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 <style>
 .hero{position:relative;padding:clamp(24px,5vw,72px) 0 clamp(40px,6vw,96px)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(24px,4vw,64px);align-items:center}
-.hero h1{font-size:clamp(34px,9vw,96px);line-height:.98}
+.hero h1{font-size:clamp(34px,9vw,96px);line-height:1.12}
 @media (min-width:821px){.hero h1{font-size:clamp(56px,6.4vw,96px)}}
 .hero h1 .mark{white-space:nowrap}
 .lead{font-size:clamp(18px,1.7vw,22px);margin:28px 0 32px;color:var(--soft)}
