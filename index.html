@@ -320,7 +320,10 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .rocket.go img{animation:none}
 .end h2{font-size:clamp(34px,5vw,64px)}
 .end p{margin-top:14px;font-size:19px;color:var(--soft)}
-.wl{margin-top:30px;max-width:560px}
+.wl{max-width:600px}
+.end .box2{margin-top:clamp(16px,2vw,24px);align-items:start}
+.box2 .spacer{width:clamp(120px,18vw,220px)}
+@media (max-width:600px){.box2 .spacer{display:none}.end .box2{text-align:left;justify-items:stretch}}
 .wl-h{font-size:clamp(20px,2vw,24px);font-weight:850;margin-bottom:12px}
 .wl-row{display:flex;gap:10px;flex-wrap:wrap}
 .wl-row input{flex:1 1 220px;min-height:52px;padding:12px 18px;font:inherit;font-size:17px;border:2px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink)}
@@ -351,19 +354,24 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
           <li class="store"><small>Bald für iOS im</small><b>App Store</b></li>
           <li class="store"><small>Bald für Android bei</small><b>Google Play</b></li>
         </ul>
-        <form class="wl" id="wl" action="BREVO_FORM_URL" method="post" novalidate>
-          <h3 class="wl-h">Sag mir Bescheid, wenn’s losgeht</h3>
-          <div class="wl-row">
-            <label class="sr" for="wl-mail">E-Mail-Adresse</label>
-            <input id="wl-mail" name="EMAIL" type="email" autocomplete="email" inputmode="email" placeholder="deine@email.de" required aria-describedby="wl-msg">
-            <button class="btn y" type="submit">Eintragen</button>
-          </div>
-          <div class="wl-hp" aria-hidden="true"><label for="wl-web">Website</label><input id="wl-web" name="email_address_check" type="text" tabindex="-1" autocomplete="off"></div>
-          <input type="hidden" name="locale" value="de">
-          <label class="wl-ok"><input type="checkbox" name="OPT_IN" value="1" required> <span>Ich möchte per E-Mail erfahren, wenn Be Kind verfügbar ist. Die Einwilligung kann ich jederzeit widerrufen. Details in der <a href="datenschutz.html">Datenschutzerklärung</a>.</span></label>
-          <p class="wl-msg" id="wl-msg" role="status" aria-live="polite"></p>
-          <p class="wl-fine">Du bekommst gleich eine Mail mit Bestätigungslink. Erst danach bist du eingetragen.</p>
-        </form>
+      </div>
+    </div>
+    <div class="box box2 rv">
+      <span class="spacer" aria-hidden="true"></span>
+      <div>
+    <form class="wl" id="wl" action="BREVO_FORM_URL" method="post" novalidate>
+      <h3 class="wl-h">Als Erstes Bescheid wissen</h3>
+      <div class="wl-row">
+        <label class="sr" for="wl-mail">E-Mail-Adresse</label>
+        <input id="wl-mail" name="EMAIL" type="email" autocomplete="email" inputmode="email" placeholder="Deine E-Mail-Adresse" required aria-describedby="wl-msg">
+        <button class="btn y" type="submit">Sag mir Bescheid</button>
+      </div>
+      <div class="wl-hp" aria-hidden="true"><label for="wl-web">Website</label><input id="wl-web" name="email_address_check" type="text" tabindex="-1" autocomplete="off"></div>
+      <input type="hidden" name="locale" value="de">
+      <label class="wl-ok"><input type="checkbox" name="OPT_IN" value="1" required> <span>Ich möchte per E-Mail erfahren, wenn Be Kind verfügbar ist. Die Einwilligung kann ich jederzeit widerrufen. Details in der <a href="datenschutz.html">Datenschutzerklärung</a>.</span></label>
+      <p class="wl-msg" id="wl-msg" role="status" aria-live="polite"></p>
+      <p class="wl-fine">Du bekommst gleich eine Mail mit Bestätigungslink. Erst danach bist du eingetragen.</p>
+    </form>
       </div>
     </div>
   </div>
