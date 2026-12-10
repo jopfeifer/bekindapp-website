@@ -115,7 +115,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
       <figure class="stk s1"><img src="img/eis.webp" alt="" width="235" height="313"></figure>
       <figure class="stk s2"><img src="img/wasser.webp" alt="" width="900" height="639"></figure>
       <figure class="stk s3"><img src="img/rutschen.webp" alt="" width="480" height="320"></figure>
-      <img class="phone" src="img/screen-start.webp" alt="" width="542" height="1132" fetchpriority="high">
+      <img class="phone" src="img/hero-phone.webp" alt="" width="675" height="1380" fetchpriority="high">
       <span class="tag"><img src="icons/smiley-happy.svg" alt="">92 · Sehr kinderfreundlich</span>
     </div>
   </div>
@@ -297,6 +297,26 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .psst img{filter:blur(9px) drop-shadow(0 24px 30px rgba(29,27,32,.2));}
 .psst figcaption{position:absolute;inset:35% 8% auto;background:var(--p);color:var(--dark);border:2px solid var(--dark);border-radius:20px;padding:14px;text-align:center;font-weight:850;font-size:clamp(14px,1.6vw,20px);transform:rotate(-6deg);box-shadow:0 6px 0 var(--dark)}
 .prev .wrap>p{margin-top:20px;font-size:19px;color:var(--soft)}
+/* Startscreen scrollt im Gerät: Statusleiste und Tab-Leiste bleiben stehen */
+.phones .sp{position:relative;aspect-ratio:1350/2760;filter:drop-shadow(0 24px 30px rgba(29,27,32,.2))}
+.sp img{filter:none;display:block}
+.sp .scr{position:absolute;left:5.407%;top:2.536%;width:89.185%;height:94.928%;overflow:hidden;background:#fffff0;border-radius:14%/6.5%}
+.sp .cnt{position:absolute;left:0;top:5.725%;width:100%;height:auto;will-change:transform;animation:homescroll 20s infinite}
+.phones:not(.in) .sp .cnt{animation-play-state:paused}
+.sp .sb{position:absolute;inset:0 0 auto;height:5.725%;background:#fffff0}
+.sp .nav{position:absolute;inset:auto 0 0;height:14.885%;background:#fff}
+.sp .nav img{width:100%;height:auto}
+.sp .frame{position:absolute;inset:0;width:100%;height:100%}
+@keyframes homescroll{
+  0%,7%{transform:translateY(0);animation-timing-function:cubic-bezier(.35,0,.12,1)}
+  13%,20%{transform:translateY(-11%);animation-timing-function:cubic-bezier(.35,0,.12,1)}
+  26%,33%{transform:translateY(-23%);animation-timing-function:cubic-bezier(.35,0,.12,1)}
+  39%,45%{transform:translateY(-36%);animation-timing-function:cubic-bezier(.35,0,.12,1)}
+  51%,57%{transform:translateY(-49%);animation-timing-function:cubic-bezier(.35,0,.12,1)}
+  63%,69%{transform:translateY(-62%);animation-timing-function:cubic-bezier(.35,0,.12,1)}
+  75%,85%{transform:translateY(-74.79%);animation-timing-function:cubic-bezier(.6,0,.2,1)}
+  94%,100%{transform:translateY(0)}
+}
 @media (max-width:600px){.phones{gap:8px}.phones figure{width:33%}}
 </style>
 <section class="prev" id="vorschau" aria-labelledby="h-prev">
@@ -305,7 +325,14 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
     <h2 class="h2 split" id="h-prev">Fundiert, klar und <span class="mark" style="--c:var(--m)">für Familien gemacht.</span></h2>
     <p class="rv">Entstanden als Praxisprojekt an der IU Akademie, erforscht in Interviews und getestet mit Eltern. Als kleines Produktteam mit 50+ Jahren Erfahrung in der Softwareentwicklung (vormals Xing, IBM und Jung von Matt) machen wir Be Kind fit für euch. Seid gespannt!</p>
     <div class="phones rv">
-      <figure><img src="img/screen-start.webp" alt="Startscreen: „Hallo Noelle! Heute sind diese 7 Erlebnisse für dich und deine Kinder spannend“ mit Fotostreifen" width="542" height="1132" loading="lazy"></figure>
+      <figure class="sp" role="img" aria-label="Startscreen der App, der langsam durchscrollt: „Hallo Noelle!“, Fotostreifen mit Erlebnissen, Ideen-Ping-Pong, neue Orte und Veranstaltungen, Bewertung und Karte">
+        <div class="scr">
+          <img class="cnt" src="img/home-scroll.webp" alt="" width="560" height="3838" loading="lazy">
+          <div class="sb"></div>
+          <div class="nav"><img src="img/home-nav.webp" alt="" width="560" height="106" loading="lazy"></div>
+        </div>
+        <img class="frame" src="img/phone-frame.webp" alt="" width="600" height="1227" loading="lazy">
+      </figure>
       <figure><img src="img/screen-erlebnisse.webp" alt="Liste der Top-Erlebnisse mit Entfernung, Kinderfreundlich-Score und Merkmalen wie kostenlos oder barrierefrei" width="542" height="1132" loading="lazy"></figure>
       <figure class="psst"><img src="img/screen-pingpong.webp" alt="" width="542" height="1132" loading="lazy"><figcaption>Psst … kommt bald!</figcaption></figure>
     </div>
