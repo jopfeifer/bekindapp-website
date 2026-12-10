@@ -184,7 +184,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .stack:focus-visible img,.stack.open img{transform:var(--o)}
 @media (hover:hover){.stack:hover img{transform:var(--o)}}
 @media (max-width:520px){.stack{width:58%}}
-.thx{min-height:1.6em;font-weight:800;text-align:center;margin:14px auto 0}
+.thx{min-height:1.6em;font-weight:800;text-align:left;margin:14px 0 0}
 @media (max-width:760px){.grid{grid-template-columns:1fr}.pp img{width:72px}}
 </style>
 <section class="feats" id="features" aria-labelledby="h-feat">
@@ -269,10 +269,10 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 </section>
 
 <style>
-.say{background:var(--blue);color:var(--bg);padding:clamp(80px,12vw,180px) 0;text-align:center;border-radius:clamp(28px,5vw,64px);margin:0 max(2vw,8px)}
+.say{background:var(--blue);color:var(--bg);padding:clamp(80px,12vw,180px) 0;text-align:left;border-radius:clamp(28px,5vw,64px);margin:0 max(2vw,8px)}
 .say h2{font-size:clamp(44px,8vw,124px);line-height:1.3}
 @media (min-width:700px){.say .nw{white-space:nowrap}}
-.say p{margin:28px auto 0;font-size:clamp(18px,1.8vw,22px);opacity:.92}
+.say p{margin:28px 0 0;font-size:clamp(18px,1.8vw,22px);opacity:.92}
 .say .mark{color:var(--dark)}
 </style>
 <section class="say" aria-labelledby="h-say">
@@ -370,8 +370,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .store{display:flex;flex-direction:column;justify-content:center;min-height:56px;padding:8px 20px;border-radius:16px;background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:0 5px 0 var(--line);line-height:1.15}
 .store small{font-size:13px;color:var(--soft)}
 .store b{font-size:19px;font-weight:850}
-@media (max-width:600px){.stores{justify-content:center}}
-@media (max-width:600px){.end .box{grid-template-columns:1fr;text-align:center;justify-items:center}}
+@media (max-width:600px){.end .box{grid-template-columns:1fr;text-align:left;justify-items:stretch}.end .box .rocket{justify-self:center}}
 </style>
 <section class="end" aria-labelledby="h-end">
   <div class="wrap">
