@@ -29,8 +29,9 @@ img{display:block;max-width:100%;height:auto}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:12px}
 .wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,18px)}
-.mark{color:var(--dark);border-radius:.25em;padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone;background:linear-gradient(var(--c,var(--y)),var(--c,var(--y))) no-repeat 0 0/0% 100%;transition:background-size .9s var(--ease) .35s}
-.in .mark,.mark.in{background-size:100% 100%}
+.bk{font-weight:650}
+.mark{color:var(--dark);border-radius:.25em;padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone;background:linear-gradient(var(--c,var(--y)),var(--c,var(--y))) no-repeat 0 55%/0% 80%;transition:background-size .9s var(--ease) .35s}
+.in .mark,.mark.in{background-size:100% 80%}
 .rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .8s var(--ease)}
 .rv.in{opacity:1;transform:none}
 .w{display:inline-block;opacity:0;transform:translateY(.45em) rotate(3deg);transition:opacity .5s ease calc(var(--i)*55ms),transform .7s var(--ease) calc(var(--i)*55ms)}
@@ -39,15 +40,12 @@ a{color:inherit}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:10px 22px;border:2px solid var(--line);border-radius:999px;background:transparent;color:inherit;font:inherit;font-weight:700;text-decoration:none;cursor:pointer;transition:transform .25s var(--ease),background .2s}
 .btn:hover{transform:translateY(-2px) rotate(-1deg)}.btn:active{transform:scale(.95)}
 .btn.y{background:var(--y);color:var(--dark);border-color:var(--dark)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.w,.sum .sb{opacity:1;transform:none}.mark{background-size:100% 100%}html{scroll-behavior:auto}}
 .skip{position:absolute;left:12px;top:-80px;z-index:20}.skip:focus{top:12px}
 header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
 .logo{display:inline-flex;align-items:center;color:var(--ink);text-decoration:none;min-height:44px}
 .logo svg{height:clamp(30px,3.4vw,38px);width:auto}
 .mk{fill:var(--blue)}
-.eyes{transform-box:fill-box;transform-origin:50% 100%;transition:transform .09s ease-in}
-.blink .eyes{transform:scaleY(.08)}
 .soon{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:700;padding:8px 14px;border-radius:999px;background:#cbf1a7;color:var(--dark)}
 .soon i{width:9px;height:9px;border-radius:50%;background:#1a8a2b;animation:pulse 1.8s ease-in-out infinite}
 @keyframes pulse{50%{transform:scale(1.6);opacity:.4}}
@@ -65,7 +63,8 @@ main{padding:clamp(32px,6vw,72px) 0 clamp(56px,8vw,96px)}
 .legal{max-width:820px}
 .legal h1{font-size:clamp(44px,8vw,88px);line-height:1.16;margin-bottom:12px}
 .legal .lead{font-size:clamp(18px,2vw,21px);color:var(--soft);margin-bottom:clamp(28px,4vw,44px)}
-.sec{background:var(--card);border-radius:var(--r);padding:clamp(22px,3.4vw,36px);margin-top:14px}
+:root{--bg:light-dark(#ececf8,#15163a)}
+.sec{background:var(--card);border:1.5px solid light-dark(rgb(29 27 32/.12),rgb(255 255 255/.14));border-radius:var(--r);padding:clamp(22px,3.4vw,36px);margin-top:14px}
 .sec h2{font-size:clamp(23px,2.8vw,30px);line-height:1.15;margin-bottom:12px}
 .sec h3{font-size:19px;line-height:1.25;margin:20px 0 6px}
 .sec p+p,.sec p+ul,.sec ul+p{margin-top:10px}
@@ -192,16 +191,16 @@ address{font-style:normal}
 
 <script>
 {
-  const logos = document.querySelectorAll('.logo svg, .flogo svg');
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const blink = (twice) => {
-      logos.forEach(l => l.classList.add('blink'));
-      setTimeout(() => {
-        logos.forEach(l => l.classList.remove('blink'));
-        if (twice) setTimeout(() => blink(false), 180);
-      }, 130);
-    };
-    const next = () => setTimeout(() => { blink(Math.random() < .25); next(); }, 1800 + Math.random() * 3800);
+    const eyes = [...document.querySelectorAll('.logo .eyes, .flogo .eyes')];
+    const shut = (on) => eyes.forEach(e => {
+      if (!on) { e.removeAttribute('transform'); return; }
+      const b = e.getBBox(), y = b.y + b.height;
+      e.setAttribute('transform', `translate(0 ${y}) scale(1 .08) translate(0 ${-y})`);
+    });
+    const blink = (twice) => { shut(true); setTimeout(() => { shut(false); if (twice) setTimeout(() => blink(false), 170); }, 150); };
+    const next = () => setTimeout(() => { blink(Math.random() < .3); next(); }, 1500 + Math.random() * 3000);
+    setTimeout(() => blink(false), 900);
     next();
   }
 }

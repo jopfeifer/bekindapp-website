@@ -34,8 +34,9 @@ img{display:block;max-width:100%;height:auto}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:12px}
 .wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,18px)}
-.mark{color:var(--dark);border-radius:.25em;padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone;background:linear-gradient(var(--c,var(--y)),var(--c,var(--y))) no-repeat 0 0/0% 100%;transition:background-size .9s var(--ease) .35s}
-.in .mark,.mark.in{background-size:100% 100%}
+.bk{font-weight:650}
+.mark{color:var(--dark);border-radius:.25em;padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone;background:linear-gradient(var(--c,var(--y)),var(--c,var(--y))) no-repeat 0 55%/0% 80%;transition:background-size .9s var(--ease) .35s}
+.in .mark,.mark.in{background-size:100% 80%}
 .rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .8s var(--ease)}
 .rv.in{opacity:1;transform:none}
 .w{display:inline-block;opacity:0;transform:translateY(.45em) rotate(3deg);transition:opacity .5s ease calc(var(--i)*55ms),transform .7s var(--ease) calc(var(--i)*55ms)}
@@ -44,7 +45,7 @@ a{color:inherit}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:10px 22px;border:2px solid var(--line);border-radius:999px;background:transparent;color:inherit;font:inherit;font-weight:700;text-decoration:none;cursor:pointer;transition:transform .25s var(--ease),background .2s}
 .btn:hover{transform:translateY(-2px) rotate(-1deg)}.btn:active{transform:scale(.95)}
 .btn.y{background:var(--y);color:var(--dark);border-color:var(--dark)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.w,.sum .sb{opacity:1;transform:none}.mark{background-size:100% 100%}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.w,.sum .sb{opacity:1;transform:none}.mark{background-size:100% 80%}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -56,8 +57,6 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .logo{display:inline-flex;align-items:center;color:var(--ink);text-decoration:none;min-height:44px}
 .logo svg{height:clamp(30px,3.4vw,38px);width:auto}
 .mk{fill:var(--blue)}
-.eyes{transform-box:fill-box;transform-origin:50% 100%;transition:transform .09s ease-in}
-.blink .eyes{transform:scaleY(.08)}
 .soon{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:700;padding:8px 14px;border-radius:999px;background:#cbf1a7;color:var(--dark)}
 .soon i{width:9px;height:9px;border-radius:50%;background:#1a8a2b;animation:pulse 1.8s ease-in-out infinite}
 @keyframes pulse{50%{transform:scale(1.6);opacity:.4}}
@@ -105,7 +104,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
   <div class="wrap">
     <div>
       <h1 id="h-hero" class="split">Kinderfreundliche <span class="mark" style="--c:var(--m)">Erlebnisse</span> in deiner <span class="mark">Nähe</span> entdecken.</h1>
-      <p class="lead rv">Ob Wasserspielplatz, Café mit Spielecke oder Skatekurs am Samstag: Be Kind bündelt kinderfreundliche Orte und Veranstaltungen in deiner Nähe, bewertet von Eltern. Das entlastet Eltern und Familie in der Planung und gibt Kindern eine Chance, mehr zu entdecken.</p>
+      <p class="lead rv">Ob Wasserspielplatz, Café mit Spielecke oder Skatekurs am Samstag: <b class="bk">Be Kind</b> bündelt kinderfreundliche Orte und Veranstaltungen in deiner Nähe, bewertet von Eltern. Das entlastet Familien in der Planung und schenkt ihnen mehr Zeit. <b class="bk">Be Kind</b> gibt wichtige Impulse, Neues zu entdecken.</p>
       <div class="acts rv">
         <a class="btn y" href="#features">Was dich erwartet</a>
         <a class="btn" href="#vorschau">Erster Blick</a>
@@ -130,6 +129,22 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 @keyframes run{to{transform:translateX(-50%)}}
 </style>
 <div class="tick" aria-hidden="true"><ul id="tick"></ul></div>
+
+<style>
+.say{background:var(--blue);color:var(--bg);padding:clamp(80px,12vw,180px) 0;text-align:left;border-radius:clamp(28px,5vw,64px);margin:clamp(32px,5vw,64px) max(2vw,8px) 0}
+.say h2{font-size:clamp(28px,10vw,124px);line-height:1.3}
+.say .nw{display:block;white-space:nowrap}
+.say h2 .mark{white-space:nowrap}
+.say p{margin:28px 0 0;font-size:clamp(18px,1.8vw,22px);opacity:.92}
+.say .mark{color:var(--dark)}
+</style>
+<section class="say" aria-labelledby="h-say">
+  <div class="wrap">
+    <h2 id="h-say" class="split"><span class="nw">Weniger suchen.</span> <span class="mark">Mehr erleben.</span></h2>
+    <p class="rv">Schluss mit Gruppenchat-Tipps, verstreuten Flyern in Cafés und verpassten Ereignissen auf Instagram. Halte alles in einer Hand.</p>
+  </div>
+</section>
+
 
 <style>
 .feats{padding:clamp(64px,9vw,140px) 0}
@@ -166,7 +181,9 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .sum.in .sb{opacity:1;transform:none}
 .sum.in .sb{transition-delay:var(--d)}
 .faces{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.8vw,18px);width:80%;max-width:50ch;margin-inline:auto}
-.face{aspect-ratio:1;width:100%;border:0;border-radius:50%;background:transparent;padding:0;cursor:pointer;transition:transform .35s var(--ease)}
+.face{aspect-ratio:1;width:100%;border:0;border-radius:50%;background:var(--fb,#fff);padding:16%;cursor:pointer;box-shadow:0 6px 14px rgba(29,27,32,.14),0 1px 2px rgba(29,27,32,.08);transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.face:nth-child(1){--fb:#d6f5d0}.face:nth-child(2){--fb:#e7f6d9}.face:nth-child(3){--fb:#fbe1d6}.face:nth-child(4){--fb:#fbd9dc}
+.face:hover{box-shadow:0 9px 18px rgba(29,27,32,.18),0 1px 2px rgba(29,27,32,.08)}
 .face svg{display:block;width:100%;height:100%;overflow:visible}
 .face[aria-pressed=true]{box-shadow:0 0 0 5px #fff,0 0 0 9px #4147d5}
 @media (hover:hover){.face:hover{transform:translateY(-8px)}}
@@ -190,18 +207,18 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 <section class="feats" id="features" aria-labelledby="h-feat">
   <div class="wrap">
     <p class="kicker rv">Was dich erwartet</p>
-    <h2 class="h2 split" id="h-feat">Weniger suchen, mehr <span class="mark" style="--c:var(--p)">Zeit für euch.</span></h2>
+    <h2 class="h2 split" id="h-feat">Finde schneller, was zu <span class="mark" style="--c:var(--p)">euch passt.</span></h2>
     <div class="grid">
       <article class="card rv" style="--c:var(--cg)">
         <img class="ic" src="icons/smiley-happy.svg" alt="" width="56" height="56">
         <h3>Der Kinderfreundlich-Score</h3>
-        <p>Jeder Ort bekommt eine Zahl von 0 bis 100. Darin stecken Bewertungen von Eltern und das, was im Alltag zählt: Wickelplatz, Schatten, Rückzugsorte, barrierefreie Wege.</p>
+        <p>Die Bewertungsskala für Orte und Events reicht bis 100 Punkte. Sie berücksichtigt, was für Familien zentral ist und sonst oft unter den Tisch fällt: Wickelplatz und Kindertoiletten, Schatten, Rückzugsorte und barrierefreie Wege.</p>
         <div class="vis score"><span class="big" data-count="92" aria-hidden="true">92</span><span>Sehr kinderfreundlich<span class="sr"> – Beispielwert 92 von 100</span></span></div>
       </article>
       <article class="card rv" style="--c:var(--cp)">
         <img class="ic" src="icons/cyborg-2.svg" alt="" width="56" height="56">
         <h3>Ideen-Ping-Pong</h3>
-        <p>Keine Idee für heute? Sag der KI, worauf ihr Lust habt, und bekommt passende Vorschläge. Probier’s aus:</p>
+        <p>Keine Idee für heute? Sag <b class="bk">Be Kind</b>, worauf ihr Lust habt, und bekommt passende Vorschläge (KI-gestützt). Probier’s aus:</p>
         <div class="vis">
           <div class="chips" role="group" aria-label="Worauf habt ihr Lust?">
             <button class="chip" type="button" aria-pressed="true" data-k="draussen">Draußen</button>
@@ -219,11 +236,11 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
       <article class="card rv" style="--c:var(--cy)">
         <img class="ic" src="icons/telescope.svg" alt="" width="56" height="56">
         <h3>Alles auf einen Blick</h3>
-        <p>Die KI fasst Bewertungen und verlässliche Quellen kurz zusammen. Jede Aussage zeigt, woher sie kommt. Du entscheidest in Sekunden statt nach zehn Tabs.</p>
+        <p>Du entscheidest in Sekunden statt nach zehn Tabs. <b class="bk">Be Kind</b> fasst Bewertungen und verlässliche Quellen mit KI zusammen.</p>
         <div class="vis">
           <div class="sum">
             <p class="sum-h"><img src="icons/cyborg-2.svg" alt="" width="30" height="30">Zusammenfassung (KI)</p>
-            <p class="sum-t sb" style="--d:.2s">Wasserspielplatz Sonnenberg · Beispiel aus dem Prototyp</p>
+            <p class="sum-t sb" style="--d:.2s">Wasserspielplatz Sonnenberg</p>
             <div class="sb" style="--d:.7s">
             <p class="sum-l">Aus <u>Bewertungen</u> in der App:</p>
             <ul>
@@ -244,7 +261,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
       <article class="card rv fam-card" style="--c:var(--cm)">
         <img class="ic" src="icons/star-1.svg" alt="" width="56" height="56">
         <h3>Von Familien für Familien</h3>
-        <p>Ein Tipp genügt: Eltern bewerten Erlebnisse und machen Be Kind mit jedem Ausflug besser. Wie war euer letzter?</p>
+        <p>Einmal tippen genügt: Eltern bewerten Erlebnisse und machen <b class="bk">Be Kind</b> mit jedem Ausflug besser. Wie war euer letzter?</p>
         <div class="vis">
           <div class="stage2">
             <div class="stack" tabindex="0" role="img" aria-label="Fotostapel mit Erlebnissen: Mitmach-Museum, Café mit Spielecke, Turnhalle, Wasserspielplatz und Keramik bemalen">
@@ -265,21 +282,6 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
         </div>
       </article>
     </div>
-  </div>
-</section>
-
-<style>
-.say{background:var(--blue);color:var(--bg);padding:clamp(80px,12vw,180px) 0;text-align:left;border-radius:clamp(28px,5vw,64px);margin:0 max(2vw,8px)}
-.say h2{font-size:clamp(28px,10vw,124px);line-height:1.3}
-.say .nw{display:block;white-space:nowrap}
-.say h2 .mark{white-space:nowrap}
-.say p{margin:28px 0 0;font-size:clamp(18px,1.8vw,22px);opacity:.92}
-.say .mark{color:var(--dark)}
-</style>
-<section class="say" aria-labelledby="h-say">
-  <div class="wrap">
-    <h2 id="h-say" class="split"><span class="nw">Weniger suchen.</span> <span class="mark">Mehr erleben.</span></h2>
-    <p class="rv">Schluss mit Gruppenchat-Tipps, verstreuten Flyern in Cafés und verpassten Ereignissen auf Instagram. Halte alles in einer Hand.</p>
   </div>
 </section>
 
@@ -322,7 +324,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
   <div class="wrap">
     <p class="kicker rv">Erster Blick</p>
     <h2 class="h2 split" id="h-prev">Fundiert, klar und <span class="mark" style="--c:var(--m)">für Familien gemacht.</span></h2>
-    <p class="rv">Entstanden als Praxisprojekt an der IU Akademie, erforscht in Interviews und getestet mit Eltern. Als kleines Produktteam mit 50+ Jahren Erfahrung in der Softwareentwicklung (vormals Xing, IBM und Jung von Matt) machen wir Be Kind fit für euch. Seid gespannt!</p>
+    <p class="rv">Entstanden als Praxisprojekt an der IU Akademie, erforscht in Interviews und getestet mit Eltern. Als kleines Produktteam mit 50+ Jahren Erfahrung in der Softwareentwicklung (vormals Xing, IBM und Jung von Matt) machen wir <b class="bk">Be Kind</b> fit für euch. Seid gespannt!</p>
     <div class="phones rv">
       <figure class="sp" role="img" aria-label="Startscreen der App, der langsam durchscrollt: „Hallo Noelle!“, Fotostreifen mit Erlebnissen, Ideen-Ping-Pong, neue Orte und Veranstaltungen, Bewertung und Karte">
         <div class="scr">
@@ -379,7 +381,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
       <button class="rocket" type="button" aria-label="Figur antippen"><img src="img/pingpong.webp" alt="" width="220" height="220" loading="lazy"></button>
       <div>
         <h2 id="h-end" class="split">Bald geht’s los.</h2>
-        <p>Wir bauen gerade an Be Kind. Die App kommt für iPhone in den App Store und für Android zu Google Play. Hier auf bekindapp.de erfährst du als Erstes, wann ihr loslegen könnt.</p>
+        <p>Wir bauen gerade an <b class="bk">Be Kind</b>. Die App kommt für iPhone in den App Store und für Android zu Google Play. Hier auf bekindapp.de erfährst du als Erstes, wann ihr loslegen könnt.</p>
         <ul class="stores" aria-label="Bald verfügbar für">
           <li class="store"><small>Bald für iOS im</small><b>App Store</b></li>
           <li class="store"><small>Bald für Android bei</small><b>Google Play</b></li>
@@ -398,7 +400,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
       </div>
       <div class="wl-hp" aria-hidden="true"><label for="wl-web">Website</label><input id="wl-web" name="email_address_check" type="text" tabindex="-1" autocomplete="off"></div>
       <input type="hidden" name="locale" value="de">
-      <label class="wl-ok"><input type="checkbox" name="OPT_IN" value="1" required> <span>Ich möchte per E-Mail erfahren, wenn Be Kind verfügbar ist. Die Einwilligung kann ich jederzeit widerrufen. Details in der <a href="datenschutz.html">Datenschutzerklärung</a>.</span></label>
+      <label class="wl-ok"><input type="checkbox" name="OPT_IN" value="1" required> <span>Ich möchte per E-Mail erfahren, wenn <b class="bk">Be Kind</b> verfügbar ist. Die Einwilligung kann ich jederzeit widerrufen. Details in der <a href="datenschutz.html">Datenschutzerklärung</a>.</span></label>
       <p class="wl-msg" id="wl-msg" role="status" aria-live="polite"></p>
           </form>
       </div>
@@ -550,17 +552,20 @@ footer a{color:var(--ink);text-underline-offset:3px}
     rocket.classList.remove('go');
   });
 
-  // Logo: Augen blinzeln in unregelmäßigen Abständen
+  // Logo: Augen blinzeln in unregelmäßigen Abständen (per SVG-Transform, läuft in allen Browsern)
   if (!reduce) {
-    const logos = document.querySelectorAll('.logo svg, .flogo svg');
+    const eyes = [...document.querySelectorAll('.logo .eyes, .flogo .eyes')];
+    const shut = (on) => eyes.forEach(e => {
+      if (!on) { e.removeAttribute('transform'); return; }
+      const b = e.getBBox(), y = b.y + b.height;
+      e.setAttribute('transform', `translate(0 ${y}) scale(1 .08) translate(0 ${-y})`);
+    });
     const blink = (twice) => {
-      logos.forEach(l => l.classList.add('blink'));
-      setTimeout(() => {
-        logos.forEach(l => l.classList.remove('blink'));
-        if (twice) setTimeout(() => blink(false), 180);
-      }, 130);
+      shut(true);
+      setTimeout(() => { shut(false); if (twice) setTimeout(() => blink(false), 170); }, 150);
     };
-    const next = () => setTimeout(() => { blink(Math.random() < .25); next(); }, 1800 + Math.random() * 3800);
+    const next = () => setTimeout(() => { blink(Math.random() < .3); next(); }, 1500 + Math.random() * 3000);
+    setTimeout(() => blink(false), 900);
     next();
   }
 
@@ -598,7 +603,7 @@ footer a{color:var(--ink);text-underline-offset:3px}
     const done = document.createElement('div');
     done.className = 'wl wl-done';
     done.setAttribute('role', 'status');
-    done.innerHTML = '<h3 class="wl-h" tabindex="-1">Du bist dabei!</h3><p>Danke fürs Bestätigen. Wir melden uns, sobald Be Kind im App Store und bei Google Play verfügbar ist.</p>';
+    done.innerHTML = '<h3 class="wl-h" tabindex="-1">Du bist dabei!</h3><p>Danke fürs Bestätigen. Wir melden uns, sobald <b class="bk">Be Kind</b> im App Store und bei Google Play verfügbar ist.</p>';
     wl.replaceWith(done);
     history.replaceState(null, '', location.pathname + location.hash);
     const box = done.closest('.box2');
